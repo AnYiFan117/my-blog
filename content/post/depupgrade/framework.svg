@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="0" y="0" width="960" height="560" fill="none"/>
+  <text x="480" y="34" font-size="21" font-weight="bold" fill="#5b8def" text-anchor="middle">DepUpgrade 整体框架</text>
+
+  <!-- Input -->
+  <rect x="330" y="52" width="300" height="46" rx="8" fill="#5b8def"/>
+  <text x="480" y="80" font-size="15" fill="#ffffff" text-anchor="middle">输入：目标 Java 项目 + 目标依赖版本</text>
+  <line x1="480" y1="98" x2="480" y2="118" stroke="#8a8f98" stroke-width="2"/>
+  <polygon points="480,126 474,116 486,116" fill="#8a8f98"/>
+
+  <!-- Stage 1 -->
+  <rect x="60" y="128" width="380" height="64" rx="8" fill="#eef3fd" stroke="#5b8def" stroke-width="1.5"/>
+  <text x="250" y="156" font-size="16" font-weight="bold" fill="#2b3a55" text-anchor="middle">① SBOM 分析与依赖选择</text>
+  <text x="250" y="178" font-size="13" fill="#5a6472" text-anchor="middle">生成 SBOM · 展开依赖树 · 定位直接依赖</text>
+
+  <!-- Stage 2 -->
+  <rect x="520" y="128" width="380" height="64" rx="8" fill="#eef3fd" stroke="#5b8def" stroke-width="1.5"/>
+  <text x="710" y="156" font-size="16" font-weight="bold" fill="#2b3a55" text-anchor="middle">② 新旧依赖集下载</text>
+  <text x="710" y="178" font-size="13" fill="#5a6472" text-anchor="middle">旧版 / 新版 JAR + 公共编译依赖</text>
+  <line x1="440" y1="160" x2="512" y2="160" stroke="#8a8f98" stroke-width="2"/>
+  <polygon points="520,160 510,154 510,166" fill="#8a8f98"/>
+
+  <line x1="710" y1="192" x2="710" y2="212" stroke="#8a8f98" stroke-width="2"/>
+  <polygon points="710,220 704,210 716,210" fill="#8a8f98"/>
+
+  <!-- Stage 3 -->
+  <rect x="520" y="222" width="380" height="64" rx="8" fill="#eef3fd" stroke="#5b8def" stroke-width="1.5"/>
+  <text x="710" y="250" font-size="16" font-weight="bold" fill="#2b3a55" text-anchor="middle">③ 双路编译</text>
+  <text x="710" y="272" font-size="13" fill="#5a6472" text-anchor="middle">旧依赖编译 = 基线 · 新依赖编译 = 错误集</text>
+
+  <!-- Stage 4 -->
+  <rect x="60" y="222" width="380" height="64" rx="8" fill="#eef3fd" stroke="#5b8def" stroke-width="1.5"/>
+  <text x="250" y="250" font-size="16" font-weight="bold" fill="#2b3a55" text-anchor="middle">④ API Diff 提取（japicmp）</text>
+  <text x="250" y="272" font-size="13" fill="#5a6472" text-anchor="middle">新旧 JAR 对比 → 结构化 API 变更记录</text>
+  <line x1="520" y1="254" x2="448" y2="254" stroke="#8a8f98" stroke-width="2"/>
+  <polygon points="440,254 450,248 450,260" fill="#8a8f98"/>
+
+  <line x1="250" y1="286" x2="250" y2="306" stroke="#8a8f98" stroke-width="2"/>
+  <polygon points="250,314 244,304 256,304" fill="#8a8f98"/>
+
+  <!-- Stage 5 loop -->
+  <rect x="60" y="316" width="840" height="86" rx="8" fill="#fdf3e7" stroke="#e8933a" stroke-width="1.5"/>
+  <text x="480" y="344" font-size="16" font-weight="bold" fill="#7a4a12" text-anchor="middle">⑤ RAG + LLM 修复循环（LangGraph 编排）</text>
+  <text x="480" y="368" font-size="13" fill="#8a6a3a" text-anchor="middle">按编译错误检索相关 API 变更 → LLM 生成补丁 → 重新编译 → 仍失败则下一轮</text>
+  <text x="480" y="390" font-size="13" fill="#8a6a3a" text-anchor="middle">支持中断等待人工审核补丁（human-in-the-loop）· 全程记录 token 消耗</text>
+  <path d="M 900 340 L 928 340 L 928 254 L 908 254" fill="none" stroke="#e8933a" stroke-width="2"/>
+  <polygon points="900,254 910,248 910,260" fill="#e8933a"/>
+  <text x="934" y="300" font-size="12" fill="#e8933a" text-anchor="middle" transform="rotate(90 934 300)">重新编译</text>
+
+  <line x1="480" y1="402" x2="480" y2="422" stroke="#8a8f98" stroke-width="2"/>
+  <polygon points="480,430 474,420 486,420" fill="#8a8f98"/>
+
+  <!-- Output -->
+  <rect x="300" y="432" width="360" height="46" rx="8" fill="#3f9e63"/>
+  <text x="480" y="460" font-size="15" fill="#ffffff" text-anchor="middle">输出：在新版依赖下编译通过的项目</text>
+
+  <!-- Backend bar -->
+  <rect x="60" y="496" width="840" height="44" rx="8" fill="#f0f0f3" stroke="#b9bec7" stroke-width="1.2"/>
+  <text x="480" y="523" font-size="13" fill="#4a4f57" text-anchor="middle">Spring Boot 后端服务：Maven 依赖分析 · JAR 下载 · japicmp API 对比 · JDT 编译 —— Docker 自动准备 JDK 6/7/8 老工具链</text>
+</svg>
